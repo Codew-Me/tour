@@ -1,0 +1,213 @@
+@startuml ER_Diagram_Tour_Guide_System
+
+!theme plain
+skinparam linetype ortho
+skinparam roundcorner 10
+skinparam shadowing false
+
+skinparam class<<entity>> {
+    BackgroundColor lightgreen
+    BorderColor black
+}
+
+skinparam class<<attribute>> {
+    BackgroundColor lightcyan
+    BorderColor black
+}
+
+skinparam class<<relationship>> {
+    BackgroundColor orange
+    BorderColor black
+}
+
+title Tour Guide System - Entity Relationship Diagram (Chen Notation)
+
+' Entities (Rectangles)
+class User <<entity>> {
+}
+
+class Tour <<entity>> {
+}
+
+class TourGuide <<entity>> {
+}
+
+class Booking <<entity>> {
+}
+
+class ContactMessage <<entity>> {
+}
+
+' Attributes (Ovals)
+class U_ID <<attribute>> {
+}
+class Username <<attribute>> {
+}
+class Password <<attribute>> {
+}
+class FullName <<attribute>> {
+}
+class Email <<attribute>> {
+}
+class Phone <<attribute>> {
+}
+class Address <<attribute>> {
+}
+class ProfileImage <<attribute>> {
+}
+class Role <<attribute>> {
+}
+
+class T_ID <<attribute>> {
+}
+class Title <<attribute>> {
+}
+class Description <<attribute>> {
+}
+class Destination <<attribute>> {
+}
+class DurationDays <<attribute>> {
+}
+class Price <<attribute>> {
+}
+class MaxParticipants <<attribute>> {
+}
+class StartDate <<attribute>> {
+}
+class ImagePath <<attribute>> {
+}
+
+class TG_ID <<attribute>> {
+}
+class TG_Name <<attribute>> {
+}
+class TG_Email <<attribute>> {
+}
+class TG_Phone <<attribute>> {
+}
+class Languages <<attribute>> {
+}
+class ExperienceYears <<attribute>> {
+}
+class Specialization <<attribute>> {
+}
+class TG_ImagePath <<attribute>> {
+}
+class Bio <<attribute>> {
+}
+class Status <<attribute>> {
+}
+
+class B_ID <<attribute>> {
+}
+class CustomerName <<attribute>> {
+}
+class CustomerEmail <<attribute>> {
+}
+class CustomerPhone <<attribute>> {
+}
+class NumberOfPeople <<attribute>> {
+}
+class TotalPrice <<attribute>> {
+}
+class BookingDate <<attribute>> {
+}
+class SpecialRequests <<attribute>> {
+}
+class B_Status <<attribute>> {
+}
+
+class CM_ID <<attribute>> {
+}
+class CM_Name <<attribute>> {
+}
+class CM_Email <<attribute>> {
+}
+class CM_Phone <<attribute>> {
+}
+class Subject <<attribute>> {
+}
+class Message <<attribute>> {
+}
+class CM_Status <<attribute>> {
+}
+class CreatedAt <<attribute>> {
+}
+class RepliedAt <<attribute>> {
+}
+
+' Relationships (Diamonds)
+class Makes <<relationship>> {
+}
+class BookedFor <<relationship>> {
+}
+class Guides <<relationship>> {
+}
+
+' Connect attributes to entities (User)
+User ||--o{ U_ID
+User ||--o{ Username
+User ||--o{ Password
+User ||--o{ FullName
+User ||--o{ Email
+User ||--o{ Phone
+User ||--o{ Address
+User ||--o{ ProfileImage
+User ||--o{ Role
+
+' Connect attributes to entities (Tour)
+Tour ||--o{ T_ID
+Tour ||--o{ Title
+Tour ||--o{ Description
+Tour ||--o{ Destination
+Tour ||--o{ DurationDays
+Tour ||--o{ Price
+Tour ||--o{ MaxParticipants
+Tour ||--o{ StartDate
+Tour ||--o{ ImagePath
+
+' Connect attributes to entities (TourGuide)
+TourGuide ||--o{ TG_ID
+TourGuide ||--o{ TG_Name
+TourGuide ||--o{ TG_Email
+TourGuide ||--o{ TG_Phone
+TourGuide ||--o{ Languages
+TourGuide ||--o{ ExperienceYears
+TourGuide ||--o{ Specialization
+TourGuide ||--o{ TG_ImagePath
+TourGuide ||--o{ Bio
+TourGuide ||--o{ Status
+
+' Connect attributes to entities (Booking)
+Booking ||--o{ B_ID
+Booking ||--o{ CustomerName
+Booking ||--o{ CustomerEmail
+Booking ||--o{ CustomerPhone
+Booking ||--o{ NumberOfPeople
+Booking ||--o{ TotalPrice
+Booking ||--o{ BookingDate
+Booking ||--o{ SpecialRequests
+Booking ||--o{ B_Status
+
+' Connect attributes to entities (ContactMessage)
+ContactMessage ||--o{ CM_ID
+ContactMessage ||--o{ CM_Name
+ContactMessage ||--o{ CM_Email
+ContactMessage ||--o{ CM_Phone
+ContactMessage ||--o{ Subject
+ContactMessage ||--o{ Message
+ContactMessage ||--o{ CM_Status
+ContactMessage ||--o{ CreatedAt
+ContactMessage ||--o{ RepliedAt
+
+' Connect entities to relationships with cardinality
+User "1" -- Makes
+Makes -- "N" Booking
+
+Tour "1" -- BookedFor
+BookedFor -- "N" Booking
+
+TourGuide "0..1" -- Guides
+Guides -- "N" Booking
+
+@enduml

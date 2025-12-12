@@ -1,0 +1,163 @@
+===============================================
+  TOUR GUIDE SYSTEM - QUICK SETUP GUIDE
+===============================================
+
+📋 STEP-BY-STEP SETUP:
+
+1️⃣ DATABASE SETUP (Using phpMyAdmin)
+   ----------------------------------------
+   a. Start XAMPP Control Panel
+   b. Start Apache and MySQL services
+   c. Open browser: http://localhost/phpmyadmin
+   d. Click "Import" tab
+   e. Choose file: database/tour_guide_system.sql
+   f. Click "Go" button
+   ✅ Database "tour_guide_system" is now created!
+
+2️⃣ VERIFY DATABASE
+   ----------------------------------------
+   a. In phpMyAdmin, click "tour_guide_system" database
+   b. You should see 2 tables: "tours" and "bookings"
+   c. Click "tours" table - you should see 4 sample tours
+   ✅ Database is ready!
+
+3️⃣ START BACKEND (Spring Boot)
+   ----------------------------------------
+   a. Open Command Prompt or Terminal
+   b. Navigate to project folder:
+      cd C:\xampp\htdocs\tour
+   
+   c. Run this command:
+      mvn spring-boot:run
+   
+   d. Wait for message: "Started TourGuideApplication"
+   ✅ Backend is running on http://localhost:8080
+
+4️⃣ OPEN FRONTEND
+   ----------------------------------------
+   a. Open browser (Chrome, Firefox, or Edge)
+   b. Navigate to file:
+      C:\xampp\htdocs\tour\frontend\index.html
+   
+   OR double-click: frontend/index.html
+   
+   ✅ Frontend is now open!
+
+5️⃣ TEST THE SYSTEM
+   ----------------------------------------
+   a. You should see 4 tours displayed
+   b. Click "Book Now" on any tour
+   c. Fill in the booking form
+   d. Submit booking
+   
+   e. Click "Admin Panel" button
+   f. Add a new tour using the form
+   g. Edit or delete existing tours
+   
+   h. Click "View Bookings" to see all bookings
+   
+   ✅ System is working!
+
+===============================================
+  TROUBLESHOOTING
+===============================================
+
+❌ Problem: Backend won't start
+✅ Solution:
+   - Make sure MySQL is running in XAMPP
+   - Check if port 8080 is free
+   - Verify Java 17 is installed: java -version
+
+❌ Problem: No tours showing in frontend
+✅ Solution:
+   - Check if backend is running (http://localhost:8080)
+   - Open browser console (F12) to check for errors
+   - Verify database has data in phpMyAdmin
+
+❌ Problem: Database connection error
+✅ Solution:
+   - Ensure MySQL is running in XAMPP
+   - Check database name: tour_guide_system
+   - Verify credentials in:
+     src/main/resources/application.properties
+     (Default: username=root, password=empty)
+
+❌ Problem: CORS errors in browser
+✅ Solution:
+   - Backend already has CORS enabled
+   - Try restarting the backend server
+   - Clear browser cache
+
+===============================================
+  IMPORTANT FILES
+===============================================
+
+📁 Backend Files:
+   - src/main/java/com/tourguide/TourGuideApplication.java
+   - src/main/resources/application.properties
+   - pom.xml
+
+📁 Frontend Files:
+   - frontend/index.html
+   - frontend/styles.css
+   - frontend/script.js
+
+📁 Database:
+   - database/tour_guide_system.sql
+
+===============================================
+  DEFAULT CREDENTIALS & PORTS
+===============================================
+
+🗄️  Database:
+   Host: localhost
+   Port: 3306
+   Database: tour_guide_system
+   Username: root
+   Password: (empty)
+
+🖥️  Backend Server:
+   URL: http://localhost:8080
+   API Base: http://localhost:8080/api
+
+🌐 Frontend:
+   File: frontend/index.html
+   (Open directly in browser)
+
+===============================================
+  API ENDPOINTS
+===============================================
+
+Tours:
+   GET    /api/tours          - Get all tours
+   GET    /api/tours/{id}     - Get tour by ID
+   POST   /api/tours          - Create tour
+   PUT    /api/tours/{id}     - Update tour
+   DELETE /api/tours/{id}     - Delete tour
+
+Bookings:
+   GET    /api/bookings       - Get all bookings
+   GET    /api/bookings/{id}  - Get booking by ID
+   POST   /api/bookings       - Create booking
+
+===============================================
+  TESTING CHECKLIST
+===============================================
+
+✅ Database imported successfully
+✅ Backend starts without errors
+✅ Frontend opens in browser
+✅ Tours are displayed
+✅ Can book a tour
+✅ Admin panel works
+✅ Can add new tours
+✅ Can edit tours
+✅ Can delete tours
+✅ Bookings page shows all bookings
+
+===============================================
+
+Need help? Check README.md for detailed documentation!
+
+Good luck! 🚀
+

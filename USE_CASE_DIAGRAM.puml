@@ -1,0 +1,135 @@
+@startuml Use Case Diagram - Tour Guide System
+
+!theme plain
+skinparam monochrome false
+skinparam usecaseBackgroundColor #E8F4F8
+skinparam usecaseBorderColor #2C3E50
+skinparam actorBackgroundColor #3498DB
+skinparam actorBorderColor #2980B9
+
+title Tour Guide System - Use Case Diagram
+
+' Actors
+actor "Visitor" as Visitor #lightblue
+actor "Registered User" as User #lightgreen
+actor "Administrator" as Admin #lightcoral
+
+' Package: Public Access
+package "Public Access" {
+  usecase "View Home Page" as UC1
+  usecase "Browse Tours" as UC2
+  usecase "View Tour Details" as UC3
+  usecase "View About Section" as UC4
+  usecase "Send Contact Message" as UC5
+  usecase "Register Account" as UC6
+  usecase "Login" as UC7
+}
+
+' Package: User Functions
+package "User Functions" {
+  usecase "View User Dashboard" as UC8
+  usecase "Browse Available Tours" as UC9
+  usecase "Book Tour" as UC10
+  usecase "Select Tour Guide" as UC11
+  usecase "View My Bookings" as UC12
+  usecase "Edit Booking" as UC13
+  usecase "Cancel Booking" as UC14
+  usecase "Update Profile" as UC15
+  usecase "Upload Profile Photo" as UC16
+  usecase "Logout" as UC17
+}
+
+' Package: Admin Functions
+package "Admin Functions" {
+  usecase "View Admin Dashboard" as UC18
+  usecase "Create Tour" as UC19
+  usecase "Edit Tour" as UC20
+  usecase "Delete Tour" as UC21
+  usecase "Upload Tour Image" as UC22
+  usecase "Add Tour Guide" as UC23
+  usecase "Edit Tour Guide" as UC24
+  usecase "Delete Tour Guide" as UC25
+  usecase "Set Guide Status" as UC26
+  usecase "View All Users" as UC27
+  usecase "Delete User" as UC28
+  usecase "View All Bookings" as UC29
+  usecase "View Booking Details" as UC30
+  usecase "Delete Booking" as UC31
+  usecase "View Contact Messages" as UC32
+  usecase "Mark Message as Replied" as UC33
+  usecase "Delete Contact Message" as UC34
+  usecase "Logout" as UC35
+}
+
+' Visitor relationships
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+
+' User relationships (extends Visitor)
+Visitor <|-- User
+User --> UC8
+User --> UC9
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC15
+User --> UC16
+User --> UC17
+
+' Admin relationships (extends Visitor)
+Visitor <|-- Admin
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+Admin --> UC21
+Admin --> UC22
+Admin --> UC23
+Admin --> UC24
+Admin --> UC25
+Admin --> UC26
+Admin --> UC27
+Admin --> UC28
+Admin --> UC29
+Admin --> UC30
+Admin --> UC31
+Admin --> UC32
+Admin --> UC33
+Admin --> UC34
+Admin --> UC35
+
+' Include relationships
+UC10 ..> UC11 : <<include>>
+UC19 ..> UC22 : <<include>>
+UC20 ..> UC22 : <<include>>
+UC13 ..> UC11 : <<include>>
+
+' Extend relationships
+UC10 ..> UC12 : <<extend>>
+UC5 ..> UC32 : <<extend>>
+
+note right of UC10
+  User must be logged in
+  to book a tour
+end note
+
+note right of UC11
+  User selects from
+  active tour guides
+end note
+
+note right of UC22
+  Admin uploads image
+  files (not URLs)
+end note
+
+@enduml
+
+
+

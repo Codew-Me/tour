@@ -1,0 +1,125 @@
+================================================================================
+                    ADD YOUR IMAGES TO THIS FOLDER
+================================================================================
+
+📁 Location: C:\xampp\htdocs\tour\frontend\
+
+================================================================================
+                        REQUIRED IMAGES
+================================================================================
+
+1. logo.webp (or logo.png)
+   --------------------------
+   📐 Recommended Size: 200 x 50 pixels (or similar ratio)
+   📄 Format: WebP, PNG, or SVG
+   🎨 Background: Transparent preferred
+   📝 Content: Your company logo
+   
+   Where it's used:
+   - Header (45px height)
+   - Footer (40px height)
+
+2. img.jpg (or img.png)
+   --------------------------
+   📐 Recommended Size: 1920 x 500 pixels
+   📄 Format: JPG, PNG, or WebP
+   🎨 Content: Professional travel/destination photo
+   📝 Purpose: Hero banner on home page
+   
+   Where it's used:
+   - Home page hero section (full width, 500px height)
+
+================================================================================
+                    HOW TO ADD YOUR IMAGES
+================================================================================
+
+OPTION 1: Replace Placeholder Files
+------------------------------------
+1. Find your logo image file
+2. Rename it to "logo.webp" (or keep as logo.png)
+3. Copy it to: C:\xampp\htdocs\tour\frontend\
+4. Replace the placeholder file
+
+5. Find your banner image
+6. Rename it to "img.jpg"
+7. Copy it to: C:\xampp\htdocs\tour\frontend\
+8. Replace the placeholder file
+
+OPTION 2: Update File References
+---------------------------------
+If your files have different names:
+
+Edit these files:
+- frontend/components/header.js
+  Change: <img src="logo.webp"
+  To: <img src="YOUR_LOGO_NAME.png"
+
+- frontend/components/footer.js
+  Change: <img src="logo.webp"
+  To: <img src="YOUR_LOGO_NAME.png"
+
+- frontend/home.html
+  Change: <img src="img.jpg"
+  To: <img src="YOUR_BANNER_NAME.jpg"
+
+================================================================================
+                    IMAGE SPECIFICATIONS
+================================================================================
+
+LOGO IMAGE:
+✓ Width: 200-300px
+✓ Height: 50-80px
+✓ Format: WebP, PNG (transparent), or SVG
+✓ File size: Under 100KB
+✓ Background: Transparent for best results
+✓ Style: Professional, clean company logo
+
+BANNER IMAGE:
+✓ Width: 1920px (full HD)
+✓ Height: 500-600px
+✓ Format: JPG or WebP
+✓ File size: Under 500KB (optimized)
+✓ Content: Travel destination, scenery, or corporate image
+✓ Quality: High resolution
+✓ Style: Professional photography
+
+================================================================================
+                    AFTER ADDING IMAGES
+================================================================================
+
+1. Place logo.webp in: frontend/logo.webp
+2. Place img.jpg in: frontend/img.jpg
+3. Open browser
+4. Navigate to: frontend/home.html
+5. Hard refresh: Ctrl + Shift + R
+6. ✅ Your images should now appear!
+
+================================================================================
+                    TROUBLESHOOTING
+================================================================================
+
+❓ Logo not showing?
+✓ Check file name exactly: "logo.webp" (lowercase)
+✓ Check location: Must be in frontend/ folder
+✓ Try renaming to logo.png if WebP doesn't work
+✓ Hard refresh browser: Ctrl + Shift + R
+
+❓ Banner not showing?
+✓ Check file name exactly: "img.jpg" (lowercase)
+✓ Check location: Must be in frontend/ folder
+✓ Verify image isn't corrupted
+✓ Try different format (img.png)
+
+❓ Images are blurry?
+✓ Use higher resolution images
+✓ Logo: Minimum 200px width
+✓ Banner: Minimum 1920px width
+
+================================================================================
+
+Once you add these images, your professional corporate design will be complete!
+
+For now, placeholders are in place and the system will work with default images.
+
+================================================================================
+

@@ -1,0 +1,367 @@
+@startuml UI Sketches - Tour Guide System
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+
+title Tour Guide System - UI Sketches & Wireframes
+
+' ============================================================
+' PAGE 1: HOME PAGE (Public)
+' ============================================================
+component "HOME PAGE (Public)" as HomePage {
+  rectangle "Header" {
+    [Logo] [Home] [About] [Contact] [Register] [Login]
+  }
+  
+  rectangle "Hero Banner" {
+    [Tour Image]
+    [Welcome Message]
+    [Call-to-Action Button]
+  }
+  
+  rectangle "Features Section" {
+    card "Feature 1" {
+      [Icon/Image]
+      [Title]
+      [Description]
+    }
+    card "Feature 2" {
+      [Icon/Image]
+      [Title]
+      [Description]
+    }
+    card "Feature 3" {
+      [Icon/Image]
+      [Title]
+      [Description]
+    }
+    card "Feature 4" {
+      [Icon/Image]
+      [Title]
+      [Description]
+    }
+  }
+  
+  rectangle "Tours Grid" {
+    card "Tour Card 1" {
+      [Tour Image]
+      [Tour Title]
+      [Destination]
+      [Duration]
+      [Price]
+      [View Details Button]
+    }
+    card "Tour Card 2" {
+      [Tour Image]
+      [Tour Title]
+      [Destination]
+      [Duration]
+      [Price]
+      [View Details Button]
+    }
+    card "Tour Card 3" {
+      [Tour Image]
+      [Tour Title]
+      [Destination]
+      [Duration]
+      [Price]
+      [View Details Button]
+    }
+    card "Tour Card 4" {
+      [Tour Image]
+      [Tour Title]
+      [Destination]
+      [Duration]
+      [Price]
+      [View Details Button]
+    }
+  }
+  
+  rectangle "About Section" {
+    [About Image]
+    [About Text]
+    [Company Information]
+  }
+  
+  rectangle "Footer" {
+    [Logo]
+    [Quick Links]
+    [Contact Info]
+    [Newsletter]
+    [Social Media Icons]
+    [Copyright]
+  }
+}
+
+' ============================================================
+' PAGE 2: LOGIN PAGE
+' ============================================================
+component "LOGIN PAGE" as LoginPage {
+  rectangle "Header" {
+    [Logo] [Home] [About] [Contact] [Register]
+  }
+  
+  rectangle "Login Form" {
+    card "Login Card" {
+      [Login Title]
+      --
+      [Username Input Field]
+      [Password Input Field]
+      [Remember Me Checkbox]
+      [Login Button]
+      [Forgot Password Link]
+      [Register Link]
+    }
+  }
+  
+  rectangle "Footer" #lightgray
+}
+
+' ============================================================
+' PAGE 3: REGISTRATION PAGE
+' ============================================================
+component "REGISTRATION PAGE" as RegisterPage {
+  rectangle "Header" {
+    [Logo] [Home] [About] [Contact] [Login]
+  }
+  
+  rectangle "Registration Form" {
+    card "Register Card" {
+      [Registration Title]
+      --
+      [Full Name Input]
+      [Username Input]
+      [Email Input]
+      [Phone Input]
+      [Password Input]
+      [Confirm Password Input]
+      [Address Textarea]
+      [Register Button]
+      [Login Link]
+    }
+  }
+  
+  rectangle "Footer" #lightgray
+}
+
+' ============================================================
+' PAGE 4: USER DASHBOARD
+' ============================================================
+component "USER DASHBOARD" as UserDashboard {
+  rectangle "Header" {
+    [Logo] [Home] [Dashboard] [My Bookings] [My Profile] [Logout] [User Avatar]
+  }
+  
+  rectangle "Dashboard Tabs" {
+    [Browse Tours Tab] [My Bookings Tab] [My Profile Tab]
+  }
+  
+  rectangle "Browse Tours Section" {
+    card "Tour Card 1" {
+      [Tour Image]
+      [Tour Title]
+      [Price]
+      [Destination]
+      [Duration]
+      [Book Now Button]
+    }
+    card "Tour Card 2" {
+      [Tour Image]
+      [Tour Title]
+      [Price]
+      [Destination]
+      [Duration]
+      [Book Now Button]
+    }
+    [More Tours...]
+  }
+  
+  rectangle "Booking Modal (Hidden)" {
+    card "Booking Form" {
+      [Tour Name]
+      [Number of People Input]
+      [Tour Guide Dropdown]
+      [Special Requests Textarea]
+      [Total Price Display]
+      [Confirm Booking Button]
+      [Cancel Button]
+    }
+  }
+  
+  rectangle "My Bookings Section" {
+    table "Bookings Table" {
+      [Tour Name] | [Guide] | [People] | [Date] | [Status] | [Actions]
+      [Tour 1] | [Guide A] | [4] | [2025-11-01] | [Confirmed] | [Edit] [Delete]
+      [Tour 2] | [Guide B] | [2] | [2025-12-15] | [Pending] | [Edit] [Delete]
+    }
+  }
+  
+  rectangle "My Profile Section" {
+    card "Profile Card" {
+      [Profile Photo]
+      [Change Photo Button]
+      --
+      [Username]
+      [Email]
+      [Full Name Input]
+      [Phone Input]
+      [Address Textarea]
+      [Update Profile Button]
+    }
+  }
+  
+  rectangle "Footer" #lightgray
+}
+
+' ============================================================
+' PAGE 5: ADMIN DASHBOARD
+' ============================================================
+component "ADMIN DASHBOARD" as AdminDashboard {
+  rectangle "Header" {
+    [Logo] [Home] [Dashboard] [Tours] [Guides] [Users] [Bookings] [Messages] [Logout] [Admin Avatar]
+  }
+  
+  rectangle "Dashboard Tabs" {
+    [Tours Tab] [Tour Guides Tab] [Users Tab] [Bookings Tab] [Messages Tab]
+  }
+  
+  rectangle "Tours Management Section" {
+    [Add New Tour Button]
+    --
+    table "Tours Table" {
+      [ID] | [Image] | [Title] | [Destination] | [Price] | [Actions]
+      [1] | [img] | [Bali Tour] | [Bali] | [$1200] | [Edit] [Delete]
+      [2] | [img] | [Tokyo Tour] | [Tokyo] | [$1800] | [Edit] [Delete]
+    }
+  }
+  
+  rectangle "Create/Edit Tour Modal" {
+    card "Tour Form" {
+      [Tour Title Input]
+      [Description Textarea]
+      [Destination Input]
+      [Duration Input]
+      [Price Input]
+      [Max Participants Input]
+      [Start Date Picker]
+      [Image Upload Button]
+      [Image Preview]
+      [Save Button] [Cancel Button]
+    }
+  }
+  
+  rectangle "Tour Guides Management Section" {
+    [Add New Guide Button]
+    --
+    table "Guides Table" {
+      [ID] | [Name] | [Email] | [Specialization] | [Status] | [Actions]
+      [1] | [John Doe] | [john@...] | [Cultural] | [Active] | [Edit] [Delete]
+    }
+  }
+  
+  rectangle "Users Management Section" {
+    table "Users Table" {
+      [ID] | [Username] | [Email] | [Role] | [Registered] | [Actions]
+      [1] | [user1] | [user1@...] | [USER] | [2025-01-01] | [View] [Delete]
+    }
+  }
+  
+  rectangle "Bookings Management Section" {
+    table "All Bookings Table" {
+      [ID] | [User] | [Tour] | [Guide] | [People] | [Date] | [Actions]
+      [1] | [user1] | [Bali] | [Guide A] | [4] | [2025-11-01] | [View] [Delete]
+    }
+  }
+  
+  rectangle "Messages Management Section" {
+    table "Messages Table" {
+      [ID] | [Name] | [Email] | [Subject] | [Status] | [Date] | [Actions]
+      [1] | [John] | [john@...] | [Question] | [NEW] | [2025-01-01] | [View] [Reply] [Delete]
+    }
+  }
+  
+  rectangle "Footer" #lightgray
+}
+
+' ============================================================
+' PAGE 6: CONTACT PAGE
+' ============================================================
+component "CONTACT PAGE" as ContactPage {
+  rectangle "Header" {
+    [Logo] [Home] [About] [Contact] [Register] [Login]
+  }
+  
+  rectangle "Contact Form Section" {
+    card "Contact Form" {
+      [Contact Title]
+      --
+      [Name Input]
+      [Email Input]
+      [Phone Input]
+      [Subject Input]
+      [Message Textarea]
+      [Send Message Button]
+    }
+  }
+  
+  rectangle "Contact Information" {
+    [Address]
+    [Phone Number]
+    [Email Address]
+    [Office Hours]
+  }
+  
+  rectangle "Footer" #lightgray
+}
+
+' ============================================================
+' RESPONSIVE BREAKPOINTS
+' ============================================================
+component "RESPONSIVE LAYOUTS" as Responsive {
+  rectangle "Desktop (>768px)" {
+    [Multi-column layouts]
+    [Full navigation visible]
+    [Side-by-side content]
+  }
+  
+  rectangle "Tablet (768px-991px)" {
+    [2-column layouts]
+    [Condensed spacing]
+    [Stacked sections]
+  }
+  
+  rectangle "Mobile (<768px)" {
+    [Hamburger Menu]
+    [Single-column layout]
+    [Full-width buttons]
+    [Stacked cards]
+    [Touch-optimized]
+  }
+}
+
+note right of HomePage
+  Public access page
+  No login required
+  Shows featured tours
+  Responsive design
+end note
+
+note right of UserDashboard
+  User must be logged in
+  Tab-based navigation
+  Modal dialogs for forms
+  Real-time updates
+end note
+
+note right of AdminDashboard
+  Admin access only
+  Full CRUD operations
+  Image upload support
+  Comprehensive management
+end note
+
+@enduml
+
+
+
